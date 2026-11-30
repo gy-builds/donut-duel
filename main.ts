@@ -13,6 +13,11 @@ Fry in oil at 175°C, 90 sec per side, until deep golden. Drain on a rack; toss 
 Glazes: (1) Vanilla: 150g icing sugar + 3 tbsp milk + 1 tsp vanilla. (2) Chocolate: 120g dark chocolate melted + 30g butter + 1 tbsp golden syrup.
 Tips: 1. Oil below 170°C = greasy, above 185°C = raw inside — use a thermometer. 2. Don't over-proof: dough should spring back slowly when poked. 3. Fry in small batches so the oil stays hot; cool fully before glazing or it slides off.`;
 
+// Self-check against the gate: entry.txt must be 1-1000 characters.
+if (RECIPE.length < 1 || RECIPE.length > 1000) {
+  throw new Error(`recipe must be 1-1000 characters, got ${RECIPE.length}`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), RECIPE, "utf8");
